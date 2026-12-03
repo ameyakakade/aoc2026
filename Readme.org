@@ -1,0 +1,5 @@
+* Aoc 2026
+https://adventofcode.com
+
+Files starting with 'Hs' are in Haskell.
+Files starting with 'Ml' are in OCaml.

@@ -7,14 +7,13 @@ main = do
 
 -- Using infinite string
 wpf :: String
-wpf = concat $ repeat $ "roygbv"
+wpf = cycle "roygbv"
 
 sol1 = solHelper wpf
-sol2 = (solHelper2 wpf) . encodeInMap
+sol2 = solHelper2 wpf . encodeInMap
 
 encodeInMap :: String -> M.Map Char Int
-encodeInMap [] = M.empty
-encodeInMap (a:as) = M.insertWith (+) a 1 (encodeInMap as)
+encodeInMap as = foldr (\ a -> M.insertWith (+) a 1) M.empty as
 
 consume :: Char -> M.Map Char Int -> M.Map Char Int
 consume = M.update (\a -> if a == 1 then Nothing else Just (a - 1))

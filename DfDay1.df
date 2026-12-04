@@ -1,0 +1,23 @@
+; Day 1 problem in my useless pl https://github.com/ameyakakade/df
+(define input '(57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76))
+
+(defun helper
+  (elem ls)
+     (if ls
+         ;; If acc is not empty
+         (let ((define fst (car ls))
+               (define felem (car fst))
+               (define fnum  (car (cdr fst))))
+           ;;(cons fst (cons felem fnum))
+            (if (= felem elem)
+                (cons (cons felem (cons (+ fnum 1) ())) (cdr ls))
+                (cons (cons elem (cons 1 ())) ls)))
+         ;; when acc is empty
+         (cons (cons elem (cons 1 ())) ())))
+
+;; Encodes how many times each element was repeated.
+(defun encode (ls) (foldr helper ls ()))
+
+(foldl '(lambda (a b) (* a b))
+       (print (map '(lambda (a) (car a))
+            (take 3 (sort-by '(lambda (a b) (< (car (cdr a)) (car (cdr b)))) (encode (sort input)))))) 1)
